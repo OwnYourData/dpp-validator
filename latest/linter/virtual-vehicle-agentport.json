@@ -1,6 +1,6 @@
 {
   "service_id": "virtual-vehicle-agentport",
-  "checked_at": "2026-11-30T15:28:17Z",
+  "checked_at": "2026-12-01T22:39:25Z",
   "dpplint": "https://dpplint.ownyourdata.eu",
   "passports": [
     {
@@ -134,16 +134,16 @@
           "title": "Product identifier stays resolvable over time",
           "status": "proposed",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-id-002",
-          "result": "warning",
+          "result": "passed",
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
             "runs": 30,
-            "failed": 1,
-            "from": "2026-11-01",
-            "to": "2026-11-30"
+            "failed": 0,
+            "from": "2026-11-02",
+            "to": "2026-12-01"
           },
-          "message": "DPP-ID-001 failed in 1 of 30 runs from 2026-11-01 to 2026-11-30: 2026-11-01"
+          "message": "DPP-ID-001 passed in all 30 runs from 2026-11-02 to 2026-12-01"
         },
         {
           "id": "DPP-ID-009",
