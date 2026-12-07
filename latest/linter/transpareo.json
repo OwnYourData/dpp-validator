@@ -1,6 +1,6 @@
 {
   "service_id": "transpareo",
-  "checked_at": "2026-11-30T15:29:51Z",
+  "checked_at": "2026-12-07T15:23:23Z",
   "dpplint": "https://dpplint.ownyourdata.eu",
   "passports": [
     {
@@ -144,12 +144,12 @@
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
-            "runs": 1,
-            "failed": 1,
+            "runs": 2,
+            "failed": 2,
             "from": "2026-11-30",
-            "to": "2026-11-30"
+            "to": "2026-12-07"
           },
-          "message": "DPP-ID-001 has a result in only 1 run of the last 30 days; the rating needs at least 3 runs"
+          "message": "DPP-ID-001 has a result in only 2 runs of the last 30 days; the rating needs at least 3 runs"
         },
         {
           "id": "DPP-ID-009",

@@ -1,6 +1,6 @@
 {
   "service_id": "opendpp",
-  "checked_at": "2026-11-30T15:29:51Z",
+  "checked_at": "2026-12-07T15:23:23Z",
   "dpplint": "https://dpplint.ownyourdata.eu",
   "passports": [
     {
@@ -145,10 +145,10 @@
             "period_days": 30,
             "runs": 5,
             "failed": 0,
-            "from": "2026-11-02",
-            "to": "2026-11-30"
+            "from": "2026-11-09",
+            "to": "2026-12-07"
           },
-          "message": "DPP-ID-001 passed in all 5 runs from 2026-11-02 to 2026-11-30"
+          "message": "DPP-ID-001 passed in all 5 runs from 2026-11-09 to 2026-12-07"
         },
         {
           "id": "DPP-ID-009",
