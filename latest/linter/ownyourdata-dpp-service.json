@@ -1,6 +1,6 @@
 {
   "service_id": "ownyourdata-dpp-service",
-  "checked_at": "2026-12-08T15:30:52Z",
+  "checked_at": "2026-12-09T17:56:30Z",
   "dpplint": "https://dpplint.ownyourdata.eu",
   "passports": [
     {
@@ -139,10 +139,10 @@
             "period_days": 30,
             "runs": 29,
             "failed": 0,
-            "from": "2026-11-09",
-            "to": "2026-12-08"
+            "from": "2026-11-10",
+            "to": "2026-12-09"
           },
-          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-09 to 2026-12-08"
+          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-10 to 2026-12-09"
         },
         {
           "id": "DPP-ID-009",
@@ -399,10 +399,10 @@
             "period_days": 30,
             "runs": 29,
             "failed": 0,
-            "from": "2026-11-09",
-            "to": "2026-12-08"
+            "from": "2026-11-10",
+            "to": "2026-12-09"
           },
-          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-09 to 2026-12-08"
+          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-10 to 2026-12-09"
         },
         {
           "id": "DPP-ID-009",
@@ -656,10 +656,10 @@
             "period_days": 30,
             "runs": 29,
             "failed": 0,
-            "from": "2026-11-09",
-            "to": "2026-12-08"
+            "from": "2026-11-10",
+            "to": "2026-12-09"
           },
-          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-09 to 2026-12-08"
+          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-10 to 2026-12-09"
         },
         {
           "id": "DPP-ID-009",
