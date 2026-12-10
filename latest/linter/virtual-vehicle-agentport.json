@@ -1,6 +1,6 @@
 {
   "service_id": "virtual-vehicle-agentport",
-  "checked_at": "2026-12-09T17:56:30Z",
+  "checked_at": "2026-12-10T19:43:04Z",
   "dpplint": "https://dpplint.ownyourdata.eu",
   "passports": [
     {
@@ -140,10 +140,10 @@
             "period_days": 30,
             "runs": 29,
             "failed": 0,
-            "from": "2026-11-10",
-            "to": "2026-12-09"
+            "from": "2026-11-11",
+            "to": "2026-12-10"
           },
-          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-10 to 2026-12-09"
+          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-11 to 2026-12-10"
         },
         {
           "id": "DPP-ID-009",
