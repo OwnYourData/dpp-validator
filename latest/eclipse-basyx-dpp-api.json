@@ -31,20 +31,20 @@
     },
     "listed_since": "2026-10-18"
   },
-  "run_at": "2026-12-07T15:23:23Z",
+  "run_at": "2026-12-14T20:57:25Z",
   "mode": "test-instance",
   "test_instance": {
     "software": "Eclipse BaSyx DPP API",
-    "version": "1.1.6",
-    "release": "https://github.com/eclipse-basyx/basyx-go-components/releases/tag/v1.1.6",
+    "version": "1.1.7",
+    "release": "https://github.com/eclipse-basyx/basyx-go-components/releases/tag/v1.1.7",
     "images": [
-      "eclipsebasyx/dppapi-go:1.1.6@sha256:e68f5c58e9e0a94f479d9b9ebdd85a1a45f710dea7f8d1cf76f2ad3d416d59ca",
-      "eclipsebasyx/basyxconfigurationservice-go:1.1.6@sha256:e47caf152079db4aac54125671e1da500b37b4ff029d9ed00cf13e786f5d2b66",
+      "eclipsebasyx/dppapi-go:1.1.7@sha256:c5d5519d82c92040413c2bea78963f8ae71aa8d1e3fd81110c729bd16540f94e",
+      "eclipsebasyx/basyxconfigurationservice-go:1.1.7@sha256:24a4274f9d0be8599099fca4308c1736d2360800a9458cd76719228fe15142a3",
       "postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
     ],
-    "started_at": "2026-12-07T15:23:23Z",
+    "started_at": "2026-12-14T20:57:25Z",
     "setup": "https://github.com/OwnYourData/dpp-validator/tree/main/test-instances/eclipse-basyx-dpp-api",
-    "test_passport": "https://raw.githubusercontent.com/eclipse-basyx/basyx-go-components/v1.1.6/examples/BaSyxDPPAPIExample/sample-dpp.json",
+    "test_passport": "https://raw.githubusercontent.com/eclipse-basyx/basyx-go-components/v1.1.7/examples/BaSyxDPPAPIExample/sample-dpp.json",
     "test_data": {
       "productId": "https://www.example.org/1234545",
       "dppId": "https://www.example.org/batterypassport/1234545",
