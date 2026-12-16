@@ -28,17 +28,17 @@
     },
     "listed_since": "2026-10-29"
   },
-  "run_at": "2026-12-16T00:23:38Z",
+  "run_at": "2026-12-16T15:24:52Z",
   "mode": "full",
   "dpp_criteria": {
     "repository": "https://github.com/OwnYourData/dpp-criteria",
     "commit": "ff8e4285785d48b5677b2d967a61ee6c12f4b834"
   },
   "summary": {
-    "text": "8 of 13 automated checks passed",
-    "passed": 8,
-    "failed": 5,
-    "warnings": 1,
+    "text": "10 of 13 automated checks passed",
+    "passed": 10,
+    "failed": 3,
+    "warnings": 0,
     "skipped": 2,
     "skipped_by_reason": {
       "not_applicable": 2
@@ -196,16 +196,12 @@
       "messages": [
         {
           "severity": "error",
-          "message": "step 1 (POST /dppsByProductIds): HTTP status is 422, expected 400"
-        },
-        {
-          "severity": "error",
-          "message": "step 2 (POST /dppsByProductIds): HTTP status is 422, expected 400"
+          "message": "step 1 (POST /dppsByProductIds): HTTP status is 502, expected 400"
         }
       ],
       "details": [
-        "step 1 (POST /dppsByProductIds): HTTP 422 over HTTP/2",
-        "step 2 (POST /dppsByProductIds): HTTP 422 over HTTP/2"
+        "step 1 (POST /dppsByProductIds): HTTP 502 over HTTP/2",
+        "step 2 (POST /dppsByProductIds): HTTP 400 over HTTP/2"
       ],
       "counted": true
     },
@@ -257,15 +253,12 @@
       "target": "service",
       "method": "automated",
       "check_type": "http",
-      "result": "failed",
+      "result": "passed",
       "messages": [
-        {
-          "severity": "error",
-          "message": "step 1 (POST /dppsByProductIds): HTTP status is 422, expected 200"
-        }
+
       ],
       "details": [
-        "step 1 (POST /dppsByProductIds): HTTP 422 over HTTP/2"
+        "step 1 (POST /dppsByProductIds): HTTP 200 over HTTP/2"
       ],
       "counted": true
     },
@@ -364,12 +357,9 @@
       "target": "service",
       "method": "automated",
       "check_type": "http",
-      "result": "warning",
+      "result": "passed",
       "messages": [
-        {
-          "severity": "warning",
-          "message": "step 1 (GET /dpps/{randomId}): $.message selects nothing, expected a value"
-        }
+
       ],
       "details": [
         "step 1 (GET /dpps/{randomId}): HTTP 404 over HTTP/2"
@@ -386,22 +376,15 @@
       "target": "service",
       "method": "automated",
       "check_type": "http",
-      "result": "failed",
+      "result": "passed",
       "messages": [
-        {
-          "severity": "error",
-          "message": "step 3 (GET /dpps/{dppId}?representation=full): $.elements[0].elementId selects nothing, expected a value"
-        },
-        {
-          "severity": "warning",
-          "message": "step 4 (GET /dpps/{dppId}?representation=dpp-validator-unknown): HTTP status is 200, expected 400"
-        }
+
       ],
       "details": [
         "step 1 (GET /dpps/{dppId}): HTTP 200 over HTTP/2",
         "step 2 (GET /dpps/{dppId}?representation=compressed): HTTP 200 over HTTP/2",
         "step 3 (GET /dpps/{dppId}?representation=full): HTTP 200 over HTTP/2",
-        "step 4 (GET /dpps/{dppId}?representation=dpp-validator-unknown): HTTP 200 over HTTP/2"
+        "step 4 (GET /dpps/{dppId}?representation=dpp-validator-unknown): HTTP 400 over HTTP/2"
       ],
       "counted": true
     },
@@ -613,7 +596,7 @@
       ],
       "details": [
         "step 1 (GET /dpps/{dppId}): HTTP 200 over HTTP/2",
-        "step 2 (PATCH /dpps/{dppId}): HTTP 405 over HTTP/2",
+        "step 2 (PATCH /dpps/{dppId}): HTTP 401 over HTTP/2",
         "step 3 (POST /dpps): HTTP 401 over HTTP/2",
         "step 4 (GET /dpps/{dppId}): HTTP 200 over HTTP/2"
       ],
