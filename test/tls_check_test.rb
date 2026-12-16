@@ -44,6 +44,22 @@ class TlsCheckTest < ValidatorTestCase
     end
   end
 
+  test "reject: HTTP/1.x refused with 400 only below the API base, HTTP/2 answers 2xx or 3xx -> passed" do
+    [[200, {}, "{}"], [302, { "Location" => "https://localhost/elsewhere" }, ""]].each do |h2_answer|
+      s = server(protocols: %w[h2 http/1.1 http/1.0]) do |r|
+        if r.protocol == "HTTP/2" then h2_answer
+        elsif r.path.start_with?("/api/v1/") then json(400, { "statusCode" => "ClientErrorBadRequest" })
+        else json(200, {})
+        end
+      end
+      outcome = run_check(REJECT_OLD_HTTP, s.url("/api/v1"))
+      assert_result "passed", outcome
+      assert_match(/HTTP\/1\.0 rejected \(status 400\)/, outcome.details.join("\n"))
+      assert_match(/HTTP\/1\.1 rejected \(status 400\)/, outcome.details.join("\n"))
+      assert s.received.all? { |r| r.path.start_with?("/api/v1/dpps/") }, "only paths below the API base are requested"
+    end
+  end
+
   test "reject: 200 and 301 -> not rejected, failed" do
     [[200, {}, "{}"], [301, { "Location" => "https://elsewhere.example/" }, ""]].each do |answer|
       outcome = run_check(REJECT_OLD_HTTP, base(old_http(answer)))
