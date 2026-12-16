@@ -1,6 +1,6 @@
 {
   "service_id": "ownyourdata-dpp-service",
-  "checked_at": "2026-12-14T20:53:53Z",
+  "checked_at": "2026-12-16T00:23:38Z",
   "dpplint": "https://dpplint.ownyourdata.eu",
   "passports": [
     {
@@ -10,12 +10,12 @@
       "status": "checked",
       "dpp_criteria": "28c3c1d",
       "summary": {
-        "text": "4 of 4 automated checks passed",
-        "passed": 4,
+        "text": "5 of 5 automated checks passed",
+        "passed": 5,
         "failed": 0,
-        "total": 4,
-        "warnings": 0,
-        "skipped": 2,
+        "total": 5,
+        "warnings": 1,
+        "skipped": 1,
         "proposed_failed": 0
       },
       "criteria": [
@@ -137,12 +137,12 @@
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
-            "runs": 29,
+            "runs": 28,
             "failed": 0,
-            "from": "2026-11-15",
-            "to": "2026-12-14"
+            "from": "2026-11-17",
+            "to": "2026-12-16"
           },
-          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-15 to 2026-12-14"
+          "message": "DPP-ID-001 passed in all 28 runs from 2026-11-17 to 2026-12-16"
         },
         {
           "id": "DPP-ID-009",
@@ -184,8 +184,7 @@
           "id": "DPP-ID-016",
           "title": "DID identifiers follow DID Core, DID Resolution and VC 2.0",
           "status": "active",
-          "result": "skipped",
-          "reason_code": "not_evaluated",
+          "result": "warning",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-id-016"
         },
         {
@@ -230,7 +229,7 @@
           "title": "Integrity of the passport version is verifiable",
           "status": "active",
           "result": "skipped",
-          "reason_code": "not_evaluated",
+          "reason_code": "no_evidence",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-sec-002"
         },
         {
@@ -238,7 +237,7 @@
           "title": "Integrity proof is issued by the economic operator",
           "status": "proposed",
           "result": "skipped",
-          "reason_code": "not_evaluated",
+          "reason_code": "no_evidence",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-sec-013"
         },
         {
@@ -271,12 +270,12 @@
       "status": "checked",
       "dpp_criteria": "28c3c1d",
       "summary": {
-        "text": "4 of 4 automated checks passed",
-        "passed": 4,
+        "text": "6 of 6 automated checks passed",
+        "passed": 6,
         "failed": 0,
-        "total": 4,
-        "warnings": 0,
-        "skipped": 2,
+        "total": 6,
+        "warnings": 1,
+        "skipped": 0,
         "proposed_failed": 0
       },
       "criteria": [
@@ -398,12 +397,12 @@
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
-            "runs": 29,
+            "runs": 28,
             "failed": 0,
-            "from": "2026-11-15",
-            "to": "2026-12-14"
+            "from": "2026-11-17",
+            "to": "2026-12-16"
           },
-          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-15 to 2026-12-14"
+          "message": "DPP-ID-001 passed in all 28 runs from 2026-11-17 to 2026-12-16"
         },
         {
           "id": "DPP-ID-009",
@@ -445,8 +444,7 @@
           "id": "DPP-ID-016",
           "title": "DID identifiers follow DID Core, DID Resolution and VC 2.0",
           "status": "active",
-          "result": "skipped",
-          "reason_code": "not_evaluated",
+          "result": "warning",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-id-016"
         },
         {
@@ -490,16 +488,14 @@
           "id": "DPP-SEC-002",
           "title": "Integrity of the passport version is verifiable",
           "status": "active",
-          "result": "skipped",
-          "reason_code": "not_evaluated",
+          "result": "passed",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-sec-002"
         },
         {
           "id": "DPP-SEC-013",
           "title": "Integrity proof is issued by the economic operator",
           "status": "proposed",
-          "result": "skipped",
-          "reason_code": "not_evaluated",
+          "result": "warning",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-sec-013"
         },
         {
@@ -532,12 +528,12 @@
       "status": "checked",
       "dpp_criteria": "28c3c1d",
       "summary": {
-        "text": "4 of 4 automated checks passed",
-        "passed": 4,
+        "text": "6 of 6 automated checks passed",
+        "passed": 6,
         "failed": 0,
-        "total": 4,
-        "warnings": 0,
-        "skipped": 2,
+        "total": 6,
+        "warnings": 1,
+        "skipped": 0,
         "proposed_failed": 0
       },
       "criteria": [
@@ -658,12 +654,12 @@
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
-            "runs": 29,
+            "runs": 28,
             "failed": 0,
-            "from": "2026-11-15",
-            "to": "2026-12-14"
+            "from": "2026-11-17",
+            "to": "2026-12-16"
           },
-          "message": "DPP-ID-001 passed in all 29 runs from 2026-11-15 to 2026-12-14"
+          "message": "DPP-ID-001 passed in all 28 runs from 2026-11-17 to 2026-12-16"
         },
         {
           "id": "DPP-ID-009",
@@ -705,8 +701,7 @@
           "id": "DPP-ID-016",
           "title": "DID identifiers follow DID Core, DID Resolution and VC 2.0",
           "status": "active",
-          "result": "skipped",
-          "reason_code": "not_evaluated",
+          "result": "warning",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-id-016"
         },
         {
@@ -750,16 +745,14 @@
           "id": "DPP-SEC-002",
           "title": "Integrity of the passport version is verifiable",
           "status": "active",
-          "result": "skipped",
-          "reason_code": "not_evaluated",
+          "result": "passed",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-sec-002"
         },
         {
           "id": "DPP-SEC-013",
           "title": "Integrity proof is issued by the economic operator",
           "status": "proposed",
-          "result": "skipped",
-          "reason_code": "not_evaluated",
+          "result": "passed",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/28c3c1d/criteria/README.md#dpp-sec-013"
         },
         {

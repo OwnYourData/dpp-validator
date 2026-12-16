@@ -31,24 +31,24 @@
     },
     "listed_since": "2026-10-08"
   },
-  "run_at": "2026-12-14T20:53:53Z",
+  "run_at": "2026-12-16T00:23:38Z",
   "mode": "full",
   "dpp_criteria": {
     "repository": "https://github.com/OwnYourData/dpp-criteria",
     "commit": "ff8e4285785d48b5677b2d967a61ee6c12f4b834"
   },
   "summary": {
-    "text": "11 of 15 automated checks passed",
-    "passed": 11,
-    "failed": 4,
+    "text": "13 of 15 automated checks passed",
+    "passed": 13,
+    "failed": 2,
     "warnings": 0,
     "skipped": 0,
     "skipped_by_reason": {
     },
     "proposed_not_counted": {
-      "text": "1 of 3 automated checks passed",
-      "passed": 1,
-      "failed": 2,
+      "text": "3 of 3 automated checks passed",
+      "passed": 3,
+      "failed": 0,
       "warnings": 0,
       "skipped": 12,
       "skipped_by_reason": {
@@ -90,20 +90,13 @@
       "target": "service",
       "method": "automated",
       "check_type": "http",
-      "result": "failed",
+      "result": "passed",
       "messages": [
-        {
-          "severity": "error",
-          "message": "step 1 (GET /dpps/{dppId}): HTTP status is 502, expected 200"
-        },
-        {
-          "severity": "error",
-          "message": "step 2 (GET /dpps/{dppId}?representation=full): no response: timed out: no response"
-        }
+
       ],
       "details": [
-        "step 1 (GET /dpps/{dppId}): HTTP 502 over HTTP/1.1",
-        "step 2 (GET /dpps/{dppId}?representation=full): no response (timed out: no response)",
+        "step 1 (GET /dpps/{dppId}): HTTP 200 over HTTP/1.1",
+        "step 2 (GET /dpps/{dppId}?representation=full): HTTP 200 over HTTP/1.1",
         "step 3 (GET /dppsByProductId/{productId}): HTTP 200 over HTTP/1.1"
       ],
       "counted": false
@@ -139,15 +132,12 @@
       "target": "service",
       "method": "automated",
       "check_type": "http",
-      "result": "failed",
+      "result": "passed",
       "messages": [
-        {
-          "severity": "error",
-          "message": "step 1 (GET /dpps/{dppId}/elements/{controlledElementIdPath}): no response: timed out: no response"
-        }
+
       ],
       "details": [
-        "step 1 (GET /dpps/{dppId}/elements/{controlledElementIdPath}): no response (timed out: no response)"
+        "step 1 (GET /dpps/{dppId}/elements/{controlledElementIdPath}): HTTP 401 over HTTP/1.1"
       ],
       "counted": false
     },
@@ -223,15 +213,12 @@
       "target": "service",
       "method": "automated",
       "check_type": "http",
-      "result": "failed",
+      "result": "passed",
       "messages": [
-        {
-          "severity": "error",
-          "message": "step 1 (GET /dpps/{dppId}): HTTP status is 502, expected 200"
-        }
+
       ],
       "details": [
-        "step 1 (GET /dpps/{dppId}): HTTP 502 over HTTP/1.1"
+        "step 1 (GET /dpps/{dppId}): HTTP 200 over HTTP/1.1"
       ],
       "counted": true
     },
@@ -342,15 +329,12 @@
       "target": "service",
       "method": "automated",
       "check_type": "http",
-      "result": "failed",
+      "result": "passed",
       "messages": [
-        {
-          "severity": "error",
-          "message": "step 1 (GET /dpps/{dppId}/elements/{elementIdPath}): HTTP status is 502, expected 200"
-        }
+
       ],
       "details": [
-        "step 1 (GET /dpps/{dppId}/elements/{elementIdPath}): HTTP 502 over HTTP/1.1",
+        "step 1 (GET /dpps/{dppId}/elements/{elementIdPath}): HTTP 200 over HTTP/1.1",
         "step 2 (GET /dpps/{dppId}/elements/%24%5B): HTTP 400 over HTTP/1.1"
       ],
       "counted": true
