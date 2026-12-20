@@ -1,6 +1,6 @@
 {
   "service_id": "virtual-vehicle-agentport",
-  "checked_at": "2026-12-19T10:03:33Z",
+  "checked_at": "2026-12-20T10:09:30Z",
   "dpplint": "https://dpplint.ownyourdata.eu",
   "passports": [
     {
@@ -140,10 +140,10 @@
             "period_days": 30,
             "runs": 28,
             "failed": 0,
-            "from": "2026-11-20",
-            "to": "2026-12-19"
+            "from": "2026-11-21",
+            "to": "2026-12-20"
           },
-          "message": "DPP-ID-001 passed in all 28 runs from 2026-11-20 to 2026-12-19"
+          "message": "DPP-ID-001 passed in all 28 runs from 2026-11-21 to 2026-12-20"
         },
         {
           "id": "DPP-ID-009",
@@ -394,17 +394,16 @@
           "title": "Product identifier stays resolvable over time",
           "status": "proposed",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-002",
-          "result": "skipped",
-          "reason_code": "not_evaluated",
+          "result": "passed",
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
-            "runs": 2,
+            "runs": 3,
             "failed": 0,
             "from": "2026-12-18",
-            "to": "2026-12-19"
+            "to": "2026-12-20"
           },
-          "message": "DPP-ID-001 has a result in only 2 runs of the last 30 days; the rating needs at least 3 runs"
+          "message": "DPP-ID-001 passed in all 3 runs from 2026-12-18 to 2026-12-20"
         },
         {
           "id": "DPP-ID-009",
