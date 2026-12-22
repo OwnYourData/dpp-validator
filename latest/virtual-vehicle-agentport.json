@@ -28,16 +28,16 @@
     },
     "listed_since": "2026-10-29"
   },
-  "run_at": "2026-12-21T11:50:23Z",
+  "run_at": "2026-12-22T11:37:51Z",
   "mode": "full",
   "dpp_criteria": {
     "repository": "https://github.com/OwnYourData/dpp-criteria",
     "commit": "a34a46c5a05ba7258babf36174b6efa5641a521f"
   },
   "summary": {
-    "text": "12 of 13 automated checks passed",
-    "passed": 12,
-    "failed": 1,
+    "text": "13 of 13 automated checks passed",
+    "passed": 13,
+    "failed": 0,
     "warnings": 0,
     "skipped": 2,
     "skipped_by_reason": {
@@ -516,19 +516,14 @@
       "target": "service",
       "method": "automated",
       "check_type": "tls",
-      "result": "failed",
+      "result": "passed",
       "messages": [
-        {
-          "severity": "error",
-          "message": "HTTP/1.0 not rejected: answered 200 (ALPN offered only http/1.0)"
-        },
-        {
-          "severity": "error",
-          "message": "HTTP/1.1 not rejected: answered 200 (ALPN offered only http/1.1)"
-        }
+
       ],
       "details": [
-        "reference request: HTTP 200 over HTTP/2"
+        "reference request: HTTP 200 over HTTP/2",
+        "HTTP/1.0 rejected (status 400)",
+        "HTTP/1.1 rejected (status 400)"
       ],
       "counted": true
     },
