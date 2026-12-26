@@ -1,6 +1,6 @@
 {
   "service_id": "virtual-vehicle-agentport",
-  "checked_at": "2026-12-25T11:32:58Z",
+  "checked_at": "2026-12-26T10:59:36Z",
   "dpplint": "https://dpplint.ownyourdata.eu",
   "passports": [
     {
@@ -16,7 +16,7 @@
         "total": 2,
         "warnings": 0,
         "skipped": 4,
-        "proposed_failed": 0
+        "proposed_failed": 1
       },
       "criteria": [
         {
@@ -142,16 +142,16 @@
           "title": "Product identifier stays resolvable over time",
           "status": "proposed",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-002",
-          "result": "warning",
+          "result": "failed",
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
             "runs": 28,
-            "failed": 2,
-            "from": "2026-11-26",
-            "to": "2026-12-25"
+            "failed": 3,
+            "from": "2026-11-27",
+            "to": "2026-12-26"
           },
-          "message": "DPP-ID-001 failed in 2 of 28 runs from 2026-11-26 to 2026-12-25: 2026-12-24, 2026-12-25"
+          "message": "DPP-ID-001 failed in 3 consecutive runs: 2026-12-24, 2026-12-25, 2026-12-26"
         },
         {
           "id": "DPP-ID-009",
@@ -296,7 +296,7 @@
         "total": 2,
         "warnings": 0,
         "skipped": 4,
-        "proposed_failed": 0
+        "proposed_failed": 1
       },
       "criteria": [
         {
@@ -422,16 +422,16 @@
           "title": "Product identifier stays resolvable over time",
           "status": "proposed",
           "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-002",
-          "result": "warning",
+          "result": "failed",
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
-            "runs": 8,
-            "failed": 2,
+            "runs": 9,
+            "failed": 3,
             "from": "2026-12-18",
-            "to": "2026-12-25"
+            "to": "2026-12-26"
           },
-          "message": "DPP-ID-001 failed in 2 of 8 runs from 2026-12-18 to 2026-12-25: 2026-12-24, 2026-12-25"
+          "message": "DPP-ID-001 failed in 3 consecutive runs: 2026-12-24, 2026-12-25, 2026-12-26"
         },
         {
           "id": "DPP-ID-009",
