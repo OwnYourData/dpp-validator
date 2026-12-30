@@ -1,6 +1,6 @@
 {
   "service_id": "virtual-vehicle-agentport",
-  "checked_at": "2026-12-29T12:33:18Z",
+  "checked_at": "2026-12-30T11:54:17Z",
   "dpplint": "https://dpplint.ownyourdata.eu",
   "passports": [
     {
@@ -8,7 +8,7 @@
       "label": "battery passport, demonstration based on the EU battery passport guidance",
       "lint_url": "https://dpplint.ownyourdata.eu/?productId=https%3A%2F%2Fagentport.v2c2.at%2Fp%2FEVP75-2026-000123",
       "status": "checked",
-      "dpp_criteria": "c9f5f91",
+      "dpp_criteria": "c0dcbb2",
       "summary": {
         "text": "0 of 2 automated checks passed",
         "passed": 0,
@@ -25,7 +25,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-bat-002"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-bat-002"
         },
         {
           "id": "DPP-CAR-002",
@@ -33,7 +33,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-car-002"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-car-002"
         },
         {
           "id": "DPP-CFG-005",
@@ -41,7 +41,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-cfg-005"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-cfg-005"
         },
         {
           "id": "DPP-CRT-003",
@@ -49,14 +49,14 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-crt-003"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-crt-003"
         },
         {
           "id": "DPP-DAT-003",
           "title": "Passport is delivered as structured JSON",
           "status": "active",
           "result": "failed",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-003"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-003"
         },
         {
           "id": "DPP-DAT-006",
@@ -64,7 +64,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-006"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-006"
         },
         {
           "id": "DPP-DAT-011",
@@ -72,7 +72,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-011"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-011"
         },
         {
           "id": "DPP-DAT-014",
@@ -80,7 +80,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-014"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-014"
         },
         {
           "id": "DPP-DAT-015",
@@ -88,7 +88,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-015"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-015"
         },
         {
           "id": "DPP-DAT-016",
@@ -96,7 +96,7 @@
           "status": "active",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-016"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-016"
         },
         {
           "id": "DPP-DAT-017",
@@ -104,7 +104,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-017"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-017"
         },
         {
           "id": "DPP-DAT-020",
@@ -112,7 +112,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-020"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-020"
         },
         {
           "id": "DPP-DAT-021",
@@ -120,7 +120,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-021"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-021"
         },
         {
           "id": "DPP-DAT-026",
@@ -128,30 +128,30 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-026"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-026"
         },
         {
           "id": "DPP-ID-001",
           "title": "Product identifier resolves to its passport",
           "status": "active",
           "result": "failed",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-001"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-001"
         },
         {
           "id": "DPP-ID-002",
           "title": "Product identifier stays resolvable over time",
           "status": "proposed",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-002",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-002",
           "result": "failed",
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
             "runs": 28,
-            "failed": 6,
-            "from": "2026-11-30",
-            "to": "2026-12-29"
+            "failed": 7,
+            "from": "2026-12-01",
+            "to": "2026-12-30"
           },
-          "message": "DPP-ID-001 failed in 6 consecutive runs: 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 2026-12-28 and 1 more"
+          "message": "DPP-ID-001 failed in 7 consecutive runs: 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 2026-12-28 and 2 more"
         },
         {
           "id": "DPP-ID-009",
@@ -159,7 +159,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-009"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-009"
         },
         {
           "id": "DPP-ID-010",
@@ -167,7 +167,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-010"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-010"
         },
         {
           "id": "DPP-ID-013",
@@ -175,7 +175,7 @@
           "status": "active",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-013"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-013"
         },
         {
           "id": "DPP-ID-014",
@@ -183,7 +183,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-014"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-014"
         },
         {
           "id": "DPP-ID-015",
@@ -191,7 +191,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-015"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-015"
         },
         {
           "id": "DPP-ID-016",
@@ -199,7 +199,7 @@
           "status": "active",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-016"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-016"
         },
         {
           "id": "DPP-ID-054",
@@ -207,7 +207,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-054"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-054"
         },
         {
           "id": "DPP-INT-005",
@@ -215,7 +215,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-int-005"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-int-005"
         },
         {
           "id": "DPP-PCDS-008",
@@ -223,7 +223,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-pcds-008"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-pcds-008"
         },
         {
           "id": "DPP-REG-024",
@@ -231,7 +231,47 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-reg-024"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-024"
+        },
+        {
+          "id": "DPP-REG-025",
+          "title": "Passport names complete and current content specifications of the EU DPP registry",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-025"
+        },
+        {
+          "id": "DPP-REG-026",
+          "title": "Product identifier returns the compressed serialization by default",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-026"
+        },
+        {
+          "id": "DPP-REG-027",
+          "title": "Product identifier reaches the passport within three redirects",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-027"
+        },
+        {
+          "id": "DPP-REG-028",
+          "title": "Passport is not larger than the registry validates",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-028"
+        },
+        {
+          "id": "DPP-REG-029",
+          "title": "Passport names the product identifier it is retrieved by",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-029"
         },
         {
           "id": "DPP-ROL-016",
@@ -239,7 +279,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-rol-016"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-rol-016"
         },
         {
           "id": "DPP-SEC-002",
@@ -247,7 +287,7 @@
           "status": "active",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-002"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-002"
         },
         {
           "id": "DPP-SEC-013",
@@ -255,7 +295,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-013"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-013"
         },
         {
           "id": "DPP-SEC-014",
@@ -263,7 +303,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-014"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-014"
         },
         {
           "id": "DPP-SEC-020",
@@ -271,7 +311,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-020"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-020"
         },
         {
           "id": "DPP-SEC-021",
@@ -279,7 +319,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-021"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-021"
         }
       ]
     },
@@ -288,7 +328,7 @@
       "label": "industrial battery passport in the flat form of the EU registry's Semantic Data Artifacts 1.0.0, invented data",
       "lint_url": "https://dpplint.ownyourdata.eu/?productId=https%3A%2F%2Fagentport.v2c2.at%2Fp%2FEUREG-IND-2026-DEMO-A",
       "status": "checked",
-      "dpp_criteria": "c9f5f91",
+      "dpp_criteria": "c0dcbb2",
       "summary": {
         "text": "0 of 2 automated checks passed",
         "passed": 0,
@@ -305,7 +345,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-bat-002"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-bat-002"
         },
         {
           "id": "DPP-CAR-002",
@@ -313,7 +353,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-car-002"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-car-002"
         },
         {
           "id": "DPP-CFG-005",
@@ -321,7 +361,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-cfg-005"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-cfg-005"
         },
         {
           "id": "DPP-CRT-003",
@@ -329,14 +369,14 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-crt-003"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-crt-003"
         },
         {
           "id": "DPP-DAT-003",
           "title": "Passport is delivered as structured JSON",
           "status": "active",
           "result": "failed",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-003"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-003"
         },
         {
           "id": "DPP-DAT-006",
@@ -344,7 +384,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-006"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-006"
         },
         {
           "id": "DPP-DAT-011",
@@ -352,7 +392,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-011"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-011"
         },
         {
           "id": "DPP-DAT-014",
@@ -360,7 +400,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-014"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-014"
         },
         {
           "id": "DPP-DAT-015",
@@ -368,7 +408,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-015"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-015"
         },
         {
           "id": "DPP-DAT-016",
@@ -376,7 +416,7 @@
           "status": "active",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-016"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-016"
         },
         {
           "id": "DPP-DAT-017",
@@ -384,7 +424,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-017"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-017"
         },
         {
           "id": "DPP-DAT-020",
@@ -392,7 +432,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-020"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-020"
         },
         {
           "id": "DPP-DAT-021",
@@ -400,7 +440,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-021"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-021"
         },
         {
           "id": "DPP-DAT-026",
@@ -408,30 +448,30 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-dat-026"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-dat-026"
         },
         {
           "id": "DPP-ID-001",
           "title": "Product identifier resolves to its passport",
           "status": "active",
           "result": "failed",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-001"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-001"
         },
         {
           "id": "DPP-ID-002",
           "title": "Product identifier stays resolvable over time",
           "status": "proposed",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-002",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-002",
           "result": "failed",
           "history": {
             "criterion": "DPP-ID-001",
             "period_days": 30,
-            "runs": 12,
-            "failed": 6,
+            "runs": 13,
+            "failed": 7,
             "from": "2026-12-18",
-            "to": "2026-12-29"
+            "to": "2026-12-30"
           },
-          "message": "DPP-ID-001 failed in 6 consecutive runs: 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 2026-12-28 and 1 more"
+          "message": "DPP-ID-001 failed in 7 consecutive runs: 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 2026-12-28 and 2 more"
         },
         {
           "id": "DPP-ID-009",
@@ -439,7 +479,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-009"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-009"
         },
         {
           "id": "DPP-ID-010",
@@ -447,7 +487,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-010"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-010"
         },
         {
           "id": "DPP-ID-013",
@@ -455,7 +495,7 @@
           "status": "active",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-013"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-013"
         },
         {
           "id": "DPP-ID-014",
@@ -463,7 +503,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-014"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-014"
         },
         {
           "id": "DPP-ID-015",
@@ -471,7 +511,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-015"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-015"
         },
         {
           "id": "DPP-ID-016",
@@ -479,7 +519,7 @@
           "status": "active",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-016"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-016"
         },
         {
           "id": "DPP-ID-054",
@@ -487,7 +527,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-id-054"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-id-054"
         },
         {
           "id": "DPP-INT-005",
@@ -495,7 +535,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-int-005"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-int-005"
         },
         {
           "id": "DPP-PCDS-008",
@@ -503,7 +543,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-pcds-008"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-pcds-008"
         },
         {
           "id": "DPP-REG-024",
@@ -511,7 +551,47 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-reg-024"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-024"
+        },
+        {
+          "id": "DPP-REG-025",
+          "title": "Passport names complete and current content specifications of the EU DPP registry",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-025"
+        },
+        {
+          "id": "DPP-REG-026",
+          "title": "Product identifier returns the compressed serialization by default",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-026"
+        },
+        {
+          "id": "DPP-REG-027",
+          "title": "Product identifier reaches the passport within three redirects",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-027"
+        },
+        {
+          "id": "DPP-REG-028",
+          "title": "Passport is not larger than the registry validates",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-028"
+        },
+        {
+          "id": "DPP-REG-029",
+          "title": "Passport names the product identifier it is retrieved by",
+          "status": "proposed",
+          "result": "skipped",
+          "reason_code": "not_evaluated",
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-reg-029"
         },
         {
           "id": "DPP-ROL-016",
@@ -519,7 +599,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-rol-016"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-rol-016"
         },
         {
           "id": "DPP-SEC-002",
@@ -527,7 +607,7 @@
           "status": "active",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-002"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-002"
         },
         {
           "id": "DPP-SEC-013",
@@ -535,7 +615,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-013"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-013"
         },
         {
           "id": "DPP-SEC-014",
@@ -543,7 +623,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-014"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-014"
         },
         {
           "id": "DPP-SEC-020",
@@ -551,7 +631,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-020"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-020"
         },
         {
           "id": "DPP-SEC-021",
@@ -559,7 +639,7 @@
           "status": "proposed",
           "result": "skipped",
           "reason_code": "not_evaluated",
-          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c9f5f91/criteria/README.md#dpp-sec-021"
+          "description_url": "https://github.com/OwnYourData/dpp-criteria/blob/c0dcbb2/criteria/README.md#dpp-sec-021"
         }
       ]
     }
