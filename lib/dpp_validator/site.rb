@@ -38,7 +38,12 @@ module DppValidator
   # commit with its date, the artifact sets and guidance the criteria and data
   # points name, the harmonised standards, and the date and time of the latest
   # run, followed by the notice that results are no certification. A detail
-  # page whose results come from a run with other criteria says so.
+  # page whose results come from a run with other criteria says so. Where the
+  # latest publications check (publications.json next to the results, see
+  # Publications) found that a publisher now serves something newer, the line
+  # of that publication says so, with the day it was found and a link to the
+  # page of the publisher. Each example passport names the artifact sets it
+  # was checked against, as dpplint reported them.
   class Site
     CRITERIA_REPO = "https://github.com/OwnYourData/dpp-criteria".freeze
     REPO = "https://github.com/OwnYourData/dpp-validator".freeze
@@ -82,6 +87,7 @@ module DppValidator
     DETAIL_DISCLOSURE = "OwnYourData maintains the criteria, runs these checks and operates one of the listed services. " \
                         "Operators can ask at any time for their entry to be corrected or removed.".freeze
     MONTHS = %w[January February March April May June July August September October November December].freeze
+    PUBLICATIONS_FILE = "publications.json".freeze
 
     # services: entries of services/ ([Service]); without them the entries are
     # taken from the validator results.
@@ -98,7 +104,9 @@ module DppValidator
 
     # Writes the site; returns the number of entries on it.
     def build
-      results = load(File.join(@results_dir, "*.json")).to_h { |r| [r.dig("service", "id"), r] }
+      results = load(File.join(@results_dir, "*.json")).select { |r| r.dig("service", "id") }.to_h { |r| [r.dig("service", "id"), r] }
+      publications_file = File.join(@results_dir, PUBLICATIONS_FILE)
+      @publications = File.file?(publications_file) ? JSON.parse(File.read(publications_file, encoding: "UTF-8")) : nil
       lints = load(File.join(@results_dir, "linter", "*.json")).to_h { |l| [l["service_id"], l] }
       services = @services || results.values.map { |r| service_from_result(r["service"]) }
       raise Error, "no service entries and no JSON results in #{@results_dir}" if services.empty?
@@ -273,9 +281,10 @@ module DppValidator
             (a["published"] ? " of #{h(date_text(a['published']))}" : "") + (i.positive? ? ", for passports that name it" : "")
         end
         page = sets.filter_map { |a| a["page"] }.first
-        lines << "#{h(name)}: #{releases.join('; ')} &middot; published by the #{page ? link(page, publisher) : h(publisher)}"
+        lines << "#{h(name)}: #{releases.join('; ')} &middot; published by the #{page ? link(page, publisher) : h(publisher)}" \
+                 "#{newer_note(sets.first['id'])}"
       end
-      Array(ca["guidance"]).each { |g| lines << "#{h(g['label'])}: #{link(g['url'], g['source'])}" }
+      Array(ca["guidance"]).each { |g| lines << "#{h(g['label'])}: #{link(g['url'], g['source'])}#{newer_note(g['id'])}" }
       lines << "Harmonised standards named in the criteria: #{h(ca['standards'].join(', '))}" if Array(ca["standards"]).any?
       other = result_commit && c && !result_commit.to_s.start_with?(c["commit"].to_s) && !c["commit"].to_s.start_with?(result_commit.to_s)
       <<~HTML.chomp
@@ -286,6 +295,16 @@ module DppValidator
         <p class="notice">#{h(Report::NOTICE)}</p>
         </section>
       HTML
+    end
+
+    # " · a newer release (2.1.0) was published (found 3 January 2027)", linked
+    # to the page of the publisher, for a finding of the publications check.
+    def newer_note(id)
+      f = Array(@publications&.dig("newer_releases")).find { |n| n["id"] == id }
+      return "" unless f
+
+      text = f["page"] ? link(f["page"], f["text"]) : h(f["text"])
+      %( &middot; <strong class="newer">#{text}</strong> (found #{h(date_text(f['found']))}))
     end
 
     def detail_body(s, result, lint)
@@ -331,8 +350,12 @@ module DppValidator
 
         sm = r["summary"]
         shown = Array(r["criteria"]).select { |c| c["status"] == "active" || c.key?("history") }
+        against = Array(r["artifacts"]).map do |a|
+          "#{a['name']}, release #{a['version']}#{" of #{date_text(a['published'])}" if a['published']} (#{a['publisher']})"
+        end
+        against_note = against.any? ? %(<p class="muted">Checked against #{h(against.join('; '))}.</p>) : ""
         <<~HTML.chomp
-          #{head}
+          #{head}#{against_note}
           <div class="summary"><strong>#{h(sm['text'])}</strong> (#{h(sm['failed'])} failed, #{h(sm['warnings'])} with warnings, #{h(sm['skipped'])} skipped) &middot; checked #{h(lint['checked_at'].to_s[0, 10])}
             <div class="notice">Proposed criteria failed, not counted: #{h(sm['proposed_failed'])}</div></div>
           <div class="scroll"><table>

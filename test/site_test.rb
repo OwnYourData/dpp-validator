@@ -49,6 +49,7 @@ class SiteTest < ValidatorTestCase
     FileUtils.mkdir_p(File.join(input, "linter"))
     results.each { |id, r| File.write(File.join(input, "#{id}.json"), JSON.generate(r)) }
     lints.each { |id, l| File.write(File.join(input, "linter", "#{id}.json"), JSON.generate(l)) }
+    yield input if block_given?
     out = File.join(dir, "site")
     count = DppValidator::Site.new(results_dir: input, output_dir: out, services: services, now: NOW, **options).build
     [count, out]
@@ -243,7 +244,7 @@ class SiteTest < ValidatorTestCase
       index = section(File.read(File.join(out, "index.html"), encoding: "UTF-8"))
       assert index, "block on the overview"
       assert_includes index, %(<h2 id="checked-against">Checked against</h2>)
-      assert_includes index, %(Criteria: <a href="https://github.com/OwnYourData/dpp-criteria/tree/#{commit}">dpp-criteria #{commit[0, 7]}</a> of 30 December 2026)
+      assert_includes index, %(Criteria: <a href="https://github.com/OwnYourData/dpp-criteria/tree/#{commit}">dpp-criteria #{commit[0, 7]}</a> of #{Date.parse(CHECKED.dig("criteria", "date")).then { |d| "#{d.day} #{DppValidator::Site::MONTHS[d.month - 1]} #{d.year}" }})
       assert_includes index, %(<a href="https://github.com/OwnYourData/dpp-criteria/blob/#{commit}/criteria/README.md">list of criteria</a>)
       assert_includes index, %(DPP Registry – Semantic Data Artifacts: <a href="https://github.com/OwnYourData/dpp-criteria/blob/#{commit}/artifacts/eu-dpp-2.0.0.yaml">release 2.0.0</a> of 17 December 2026; )
       assert_includes index, "release 1.0.0</a> of 30 October 2026, for passports that name it"
@@ -277,6 +278,49 @@ class SiteTest < ValidatorTestCase
       refute_includes index, "<li>"
       assert_includes index, "Last run: 8 October 2026, 12:00 UTC"
       assert_includes index, DppValidator::Report::NOTICE
+    end
+  end
+
+  test "a finding of the publications check is shown at the line of the publication" do
+    Dir.mktmpdir do |dir|
+      a = result("svc-a", "Service A", [criterion("DPP-API-013", "active", "passed")])
+      publications = { "checked_at" => "2027-01-03T04:20:00Z", "newer_releases" => [
+        { "kind" => "artifacts", "id" => "eu-dpp-2.0.0", "text" => "a newer release (2.1.0) was published", "found" => "2027-01-03",
+          "page" => "https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en" }
+      ] }
+      _, out = build(dir, services: [entry("svc-a", "Service A")], results: { "svc-a" => a }, checked_against: CHECKED) do |results_dir|
+        File.write(File.join(results_dir, "publications.json"), JSON.generate(publications))
+      end
+      index = section(File.read(File.join(out, "index.html"), encoding: "UTF-8"))
+      assert_includes index, %(published by the <a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en">European Commission</a> &middot; <strong class="newer"><a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en">a newer release (2.1.0) was published</a></strong> (found 3 January 2027))
+      refute_match(/Battery passport data points:[^<]*<a[^>]*>[^<]*<\/a> &middot;/, index)
+    end
+  end
+
+  test "without a finding the block shows no hint, and publications.json is no service result" do
+    Dir.mktmpdir do |dir|
+      a = result("svc-a", "Service A", [criterion("DPP-API-013", "active", "passed")])
+      count, out = build(dir, services: [entry("svc-a", "Service A")], results: { "svc-a" => a }, checked_against: CHECKED) do |results_dir|
+        File.write(File.join(results_dir, "publications.json"), JSON.generate("checked_at" => "2027-01-03T04:20:00Z", "newer_releases" => []))
+      end
+      assert_equal 1, count
+      refute_includes File.read(File.join(out, "index.html"), encoding: "UTF-8"), "newer"
+    end
+  end
+
+  test "an example passport names the artifact sets it was checked against" do
+    Dir.mktmpdir do |dir|
+      a = result("svc-a", "Service A", [criterion("DPP-API-013", "active", "passed")])
+      lint = { "service_id" => "svc-a", "checked_at" => "2027-01-03T04:20:00Z", "passports" => [
+        { "product_id" => "https://dpp.example.org/01/1", "label" => "battery passport", "status" => "checked",
+          "summary" => { "text" => "6 of 6 automated checks passed", "passed" => 6, "failed" => 0, "total" => 6, "warnings" => 0, "skipped" => 0, "proposed_failed" => 0 },
+          "artifacts" => [{ "id" => "eu-dpp-2.0.0", "name" => "DPP Registry – Semantic Data Artifacts", "publisher" => "European Commission",
+                            "version" => "2.0.0", "published" => "2026-12-17" }], "criteria" => [] }
+      ] }
+      s = entry("svc-a", "Service A", example_passports: [{ "product_id" => "https://dpp.example.org/01/1", "label" => "battery passport" }])
+      _, out = build(dir, services: [s], results: { "svc-a" => a }, lints: { "svc-a" => lint })
+      detail = File.read(File.join(out, "services", "svc-a.html"), encoding: "UTF-8")
+      assert_includes detail, "Checked against DPP Registry – Semantic Data Artifacts, release 2.0.0 of 17 December 2026 (European Commission)."
     end
   end
 end

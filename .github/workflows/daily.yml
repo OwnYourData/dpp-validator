@@ -5,7 +5,10 @@ name: daily
 # passports (dpplint), on Mondays also against the entries from our research
 # (read-only, or in full on our own short-lived test instances, see
 # test-instances/) and their example passports. Rates DPP-ID-002 of the
-# example passports from the stored runs, keeps the JSON results on the
+# example passports from the stored runs, checks once a day whether the
+# publishers still serve what the checks are checked against (publications:
+# a finding or an address that does not answer is a warning, the run stays
+# green; the downloaded files are discarded), keeps the JSON results on the
 # branch "results" (runs/<date>/ and latest/) and publishes the result pages
 # and available-services.json on GitHub Pages.
 
@@ -84,6 +87,12 @@ jobs:
           for script in test-instances/*/instance.sh; do
             "$script" stop || true
           done
+
+      - name: Publications of what the checks are checked against
+        continue-on-error: true
+        run: |
+          docker run --rm -v "$PWD/out:/app/out" -v "$PWD/history:/app/history:ro" oydeu/dpp-validator:latest \
+            publications --output out/publications.json --previous history/latest/publications.json
 
       - name: Keep the results on the branch results
         run: |

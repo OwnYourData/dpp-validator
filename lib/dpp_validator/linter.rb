@@ -45,8 +45,11 @@ module DppValidator
           "total" => summary["passed"].to_i + summary["failed"].to_i, "warnings" => summary["warnings"].to_i,
           "skipped" => summary["skipped"].to_i, "proposed_failed" => summary.dig("proposed_not_counted", "failed").to_i
         },
+        "artifacts" => Array(body.dig("checkedAgainst", "passport", "artifacts")).map do |a|
+          a.slice("id", "name", "publisher", "version", "published")
+        end,
         "criteria" => Array(body["criteria"]).map do |c|
-          c.slice("id", "title", "status", "result", "reason_code", "description_url")
+          c.slice("id", "title", "status", "result", "reason_code", "description_url", "artifacts")
         end
       )
     rescue JSON::ParserError => e
