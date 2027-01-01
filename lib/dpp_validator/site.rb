@@ -31,6 +31,14 @@ module DppValidator
   # and no endorsement, the role of OwnYourData, and how operators ask for
   # correction or removal; every detail page repeats it in short. The pages
   # have no external resources.
+  #
+  # Overview and detail pages show "Checked against" (checked_against: the
+  # CHECKED_AGAINST.json that scripts/checked_against.rb of dpp-criteria writes
+  # from the checkout of the validator, see CriteriaRepository): the criteria
+  # commit with its date, the artifact sets and guidance the criteria and data
+  # points name, the harmonised standards, and the date and time of the latest
+  # run, followed by the notice that results are no certification. A detail
+  # page whose results come from a run with other criteria says so.
   class Site
     CRITERIA_REPO = "https://github.com/OwnYourData/dpp-criteria".freeze
     REPO = "https://github.com/OwnYourData/dpp-validator".freeze
@@ -73,10 +81,13 @@ module DppValidator
                       "working days; a removal takes effect within five working days at the latest.".freeze
     DETAIL_DISCLOSURE = "OwnYourData maintains the criteria, runs these checks and operates one of the listed services. " \
                         "Operators can ask at any time for their entry to be corrected or removed.".freeze
+    MONTHS = %w[January February March April May June July August September October November December].freeze
 
     # services: entries of services/ ([Service]); without them the entries are
     # taken from the validator results.
-    def initialize(results_dir:, output_dir:, services: nil, site_url: DEFAULT_SITE_URL, this_service: nil, now: Time.now.utc)
+    def initialize(results_dir:, output_dir:, services: nil, site_url: DEFAULT_SITE_URL, this_service: nil, now: Time.now.utc,
+                   checked_against: nil)
+      @checked_against = checked_against
       @results_dir = results_dir
       @output_dir = output_dir
       @services = services
@@ -219,6 +230,7 @@ module DppValidator
         #{rows.join("\n")}
         </tbody></table></div>
         <p class="muted">Machine-readable: <a href="available-services.json">available-services.json</a>.</p>
+        #{checked_against_section(last_run(results.values))}
         #{about_section}
       HTML
     end
@@ -231,6 +243,48 @@ module DppValidator
         <p>#{h(OWN_ROLE_NOTICE)}</p>
         <p>#{h(REQUESTS_NOTICE)} Write to <a href="mailto:#{CONTACT}">#{CONTACT}</a> or open an
         <a href="#{ISSUES_URL}">issue in dpp-criteria</a>; <a href="#{REQUESTS_URL}">how we handle requests</a>.</p>
+      HTML
+    end
+
+    def last_run(results) = results.filter_map { |r| Time.iso8601(r["run_at"].to_s) rescue nil }.max
+
+    def date_text(value)
+      date = Date.parse(value.to_s)
+      "#{date.day} #{MONTHS[date.month - 1]} #{date.year}"
+    rescue Date::Error
+      value.to_s
+    end
+
+    def time_text(time) = "#{date_text(time.utc.to_date.iso8601)}, #{time.utc.strftime('%H:%M')} UTC"
+
+    # "Checked against": at most four lines from CHECKED_AGAINST.json and the
+    # date and time of the latest run, then the notice. Without the file only
+    # the latest run and the notice are shown.
+    def checked_against_section(run_at, result_commit = nil, label: "Last run")
+      ca = @checked_against || {}
+      lines = []
+      if (c = ca["criteria"])
+        lines << %(Criteria: <a href="#{h(c['url'])}">dpp-criteria #{h(c['commit'].to_s[0, 7])}</a> of #{h(date_text(c['date']))} ) +
+                 %(&middot; <a href="#{h(c['list_url'])}">list of criteria</a>)
+      end
+      Array(ca["artifacts"]).group_by { |a| [a["publisher"], a["name"]] }.each do |(publisher, name), sets|
+        releases = sets.each_with_index.map do |a, i|
+          %(<a href="#{h(a['description_url'])}">release #{h(a['version'])}</a>) +
+            (a["published"] ? " of #{h(date_text(a['published']))}" : "") + (i.positive? ? ", for passports that name it" : "")
+        end
+        page = sets.filter_map { |a| a["page"] }.first
+        lines << "#{h(name)}: #{releases.join('; ')} &middot; published by the #{page ? link(page, publisher) : h(publisher)}"
+      end
+      Array(ca["guidance"]).each { |g| lines << "#{h(g['label'])}: #{link(g['url'], g['source'])}" }
+      lines << "Harmonised standards named in the criteria: #{h(ca['standards'].join(', '))}" if Array(ca["standards"]).any?
+      other = result_commit && c && !result_commit.to_s.start_with?(c["commit"].to_s) && !c["commit"].to_s.start_with?(result_commit.to_s)
+      <<~HTML.chomp
+        <section class="checked" aria-labelledby="checked-against">
+        <h2 id="checked-against">Checked against</h2>
+        #{lines.any? ? "<ul>\n#{lines.map { |l| "<li>#{l}</li>" }.join("\n")}\n</ul>" : ''}
+        <p class="muted">#{h(label)}: #{run_at ? h(time_text(run_at)) : 'none yet'}#{other ? %( &middot; the results of this entry come from a run with dpp-criteria <a href="#{CRITERIA_REPO}/tree/#{h(result_commit)}">#{h(result_commit.to_s[0, 7])}</a>) : ''}</p>
+        <p class="notice">#{h(Report::NOTICE)}</p>
+        </section>
       HTML
     end
 
@@ -258,7 +312,7 @@ module DppValidator
         <h2>Service checks &middot; dpp-validator</h2>
         #{validator_section(s, result)}
         #{declarations_section(result)}
-        <p class="notice">#{h(Report::NOTICE)}</p>
+        #{checked_against_section(last_run([result].compact), result&.dig('dpp_criteria', 'commit'), label: 'Last run of this entry')}
         <p class="notice">#{h(DETAIL_DISCLOSURE)} Write to <a href="mailto:#{CONTACT}">#{CONTACT}</a>;
         <a href="../index.html#about">about these checks</a>.</p>
       HTML
@@ -439,6 +493,11 @@ module DppValidator
           .decl { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin: 14px 0; }
           .decl p { margin: 4px 0; overflow-wrap: anywhere; }
           .decl .id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; }
+          .checked { margin: 32px 0 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-size: .92rem; }
+          .checked h2 { font-size: 1rem; margin: 0 0 6px; }
+          .checked ul { margin: 0; padding-left: 18px; }
+          .checked li { margin: 2px 0; overflow-wrap: anywhere; }
+          .checked p { margin: 8px 0 0; }
           footer { margin-top: 56px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
           footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
           footer a { color: var(--muted); }

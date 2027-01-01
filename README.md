@@ -185,7 +185,12 @@ docker run --rm -v "$PWD/local:/app/local" oydeu/dpp-validator:latest run --serv
 writes the result pages from the entries of the dpp-criteria checkout and the
 JSON results, as the workflow does: `site/index.html` (overview),
 `site/services/<id>.html` (one page per entry), `site/results/`,
-`site/linter/` and `site/available-services.json`.
+`site/linter/` and `site/available-services.json`. Overview and detail pages
+end with "Checked against": the dpp-criteria commit with its date and links,
+the artifact sets, guidance and harmonised standards that the criteria and
+data points name, and the date and time of the latest run. This comes from
+`CHECKED_AGAINST.json`, which the image writes from its dpp-criteria checkout
+(`scripts/checked_against.rb` of dpp-criteria).
 
 `./build.sh <ref>` builds with another dpp-criteria commit, branch or tag
 (resolved to its commit). The JSON result is written to

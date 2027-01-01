@@ -42,6 +42,26 @@ module DppValidator
       end
     end
 
+    # What results are checked against ("What results are checked against" in
+    # CRITERIA-FORMAT.md of dpp-criteria): CHECKED_AGAINST.json of the
+    # checkout (written when the Docker image is built) or, in a git checkout,
+    # the output of its scripts/checked_against.rb; nil if neither is there.
+    def checked_against
+      return @checked_against if defined?(@checked_against)
+
+      file = File.join(@dir, "CHECKED_AGAINST.json")
+      script = File.join(@dir, "scripts", "checked_against.rb")
+      @checked_against =
+        if File.file?(file)
+          JSON.parse(File.read(file, encoding: "UTF-8"))
+        elsif File.file?(script)
+          out, status = Open3.capture2("ruby", script, @dir, err: File::NULL)
+          status.success? ? JSON.parse(out) : nil
+        end
+    rescue JSON::ParserError, SystemCallError
+      @checked_against = nil
+    end
+
     # Link to the readable description of a criterion in criteria/README.md of
     # this commit (anchor: the ID in lower case). nil if the checkout has no
     # such page or its commit cannot be linked (unknown, local changes).
