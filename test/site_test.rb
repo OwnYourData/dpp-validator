@@ -228,4 +228,55 @@ class SiteTest < ValidatorTestCase
       assert_raises(DppValidator::Error) { DppValidator::Site.new(results_dir: dir, output_dir: File.join(dir, "o")).build }
     end
   end
+
+  CHECKED = JSON.parse(File.read(File.expand_path("fixtures/checked_against.json", __dir__), encoding: "UTF-8"))
+
+  def section(html) = html[%r{<section class="checked".*?</section>}m]
+
+  test "overview and detail pages show what the checks are checked against, the latest run and the notice" do
+    Dir.mktmpdir do |dir|
+      a = result("svc-a", "Service A", [criterion("DPP-API-013", "active", "passed")])
+      b = result("svc-b", "Service B", [criterion("DPP-API-013", "active", "passed")]).merge("run_at" => "2026-10-09T07:05:00Z")
+      _, out = build(dir, services: [entry("svc-a", "Service A"), entry("svc-b", "Service B")], results: { "svc-a" => a, "svc-b" => b },
+                          checked_against: CHECKED)
+      commit = CHECKED.dig("criteria", "commit")
+      index = section(File.read(File.join(out, "index.html"), encoding: "UTF-8"))
+      assert index, "block on the overview"
+      assert_includes index, %(<h2 id="checked-against">Checked against</h2>)
+      assert_includes index, %(Criteria: <a href="https://github.com/OwnYourData/dpp-criteria/tree/#{commit}">dpp-criteria #{commit[0, 7]}</a> of 30 December 2026)
+      assert_includes index, %(<a href="https://github.com/OwnYourData/dpp-criteria/blob/#{commit}/criteria/README.md">list of criteria</a>)
+      assert_includes index, %(DPP Registry – Semantic Data Artifacts: <a href="https://github.com/OwnYourData/dpp-criteria/blob/#{commit}/artifacts/eu-dpp-2.0.0.yaml">release 2.0.0</a> of 17 December 2026; )
+      assert_includes index, "release 1.0.0</a> of 30 October 2026, for passports that name it"
+      assert_includes index, %(published by the <a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en">European Commission</a>)
+      assert_match %r{<li>Battery passport data points: <a href="https://single-market-economy\.ec\.europa\.eu/document/download/[^"]+">European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026</a></li>}, index
+      assert_includes index, "Harmonised standards named in the criteria: EN 18216:2026, EN 18219:2026"
+      assert_operator index.scan("<li>").size, :<=, 4
+      assert_includes index, "Last run: 9 October 2026, 07:05 UTC"
+      assert_includes index, %(<p class="notice">#{DppValidator::Report::NOTICE}</p>)
+      detail = section(File.read(File.join(out, "services", "svc-a.html"), encoding: "UTF-8"))
+      assert_includes detail, "Last run of this entry: 8 October 2026, 12:00 UTC"
+      assert_includes detail, "the results of this entry come from a run with dpp-criteria <a href=\"https://github.com/OwnYourData/dpp-criteria/tree/c5a0a5ce389ac662ae7612a1bc50d520c09991d9\">c5a0a5c</a>"
+      assert_includes detail, %(<p class="notice">#{DppValidator::Report::NOTICE}</p>)
+    end
+  end
+
+  test "a detail page whose results come from the same criteria names no other run" do
+    Dir.mktmpdir do |dir|
+      commit = CHECKED.dig("criteria", "commit")
+      a = result("svc-a", "Service A", [criterion("DPP-API-013", "active", "passed")]).merge("dpp_criteria" => { "commit" => commit })
+      _, out = build(dir, services: [entry("svc-a", "Service A")], results: { "svc-a" => a }, checked_against: CHECKED)
+      refute_includes section(File.read(File.join(out, "services", "svc-a.html"), encoding: "UTF-8")), "come from a run with"
+    end
+  end
+
+  test "without CHECKED_AGAINST.json the block shows the latest run and the notice" do
+    Dir.mktmpdir do |dir|
+      a = result("svc-a", "Service A", [criterion("DPP-API-013", "active", "passed")])
+      _, out = build(dir, services: [entry("svc-a", "Service A")], results: { "svc-a" => a })
+      index = section(File.read(File.join(out, "index.html"), encoding: "UTF-8"))
+      refute_includes index, "<li>"
+      assert_includes index, "Last run: 8 October 2026, 12:00 UTC"
+      assert_includes index, DppValidator::Report::NOTICE
+    end
+  end
 end

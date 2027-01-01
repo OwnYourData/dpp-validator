@@ -3,14 +3,17 @@
 ARG RUBY_IMAGE=ruby:3.3-slim-bookworm
 
 # dpp-criteria at DPP_CRITERIA_REF; the full commit is kept in COMMIT and
-# reported in every result.
+# reported in every result. CHECKED_AGAINST.json (scripts/checked_against.rb
+# of dpp-criteria) says what the checks are checked against; the result pages
+# show it.
 FROM ${RUBY_IMAGE} AS criteria
 ARG DPP_CRITERIA_REF
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN test -n "${DPP_CRITERIA_REF}" && \
     git clone --quiet https://github.com/OwnYourData/dpp-criteria.git /opt/dpp-criteria && \
     cd /opt/dpp-criteria && git checkout --quiet --detach "${DPP_CRITERIA_REF}" && \
-    git rev-parse HEAD > COMMIT && rm -rf .git
+    git rev-parse HEAD > COMMIT && \
+    ruby scripts/checked_against.rb . > CHECKED_AGAINST.json && rm -rf .git
 
 FROM ${RUBY_IMAGE}
 WORKDIR /app

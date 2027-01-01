@@ -151,9 +151,10 @@ module DppValidator
     def site(options)
       raise DppValidator::Error, "--results and --output are required" unless options[:results] && options[:output]
 
-      services = File.directory?(File.join(options[:criteria].to_s, "services")) ? CriteriaRepository.new(options[:criteria]).services : nil
-      count = Site.new(results_dir: options[:results], output_dir: options[:output], services: services,
-                       site_url: options[:site_url] || Site::DEFAULT_SITE_URL, this_service: options[:this_service]).build
+      repository = File.directory?(File.join(options[:criteria].to_s, "services")) ? CriteriaRepository.new(options[:criteria]) : nil
+      count = Site.new(results_dir: options[:results], output_dir: options[:output], services: repository&.services,
+                       site_url: options[:site_url] || Site::DEFAULT_SITE_URL, this_service: options[:this_service],
+                       checked_against: repository&.checked_against).build
       @out.puts "#{count} service(s) written to #{File.join(options[:output], 'index.html')} and available-services.json"
       0
     end
