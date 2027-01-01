@@ -183,7 +183,7 @@ docker run --rm -v "$PWD/local:/app/local" oydeu/dpp-validator:latest run --serv
 
 `docker run --rm -v "$PWD/out:/app/out" -v "$PWD/site:/app/site" oydeu/dpp-validator:latest site --results out --output site --this-service ownyourdata-dpp-service`
 writes the result pages from the entries of the dpp-criteria checkout and the
-JSON results, as the workflow does: `site/index.html` (overview),
+JSON results (and `publications.json`, if there is one), as the workflow does: `site/index.html` (overview),
 `site/services/<id>.html` (one page per entry), `site/results/`,
 `site/linter/` and `site/available-services.json`. Overview and detail pages
 end with "Checked against": the dpp-criteria commit with its date and links,
@@ -266,13 +266,18 @@ from its criterion and are absent if the commit used has no such criterion.
     { "product_id": "https://...", "label": "reference passport", "lint_url": "https://dpplint.ownyourdata.eu/?productId=...",
       "status": "checked", "dpp_criteria": "<commit>",
       "summary": { "text": "5 of 5 automated checks passed", "passed": 5, "failed": 0, "total": 5, "warnings": 1, "skipped": 1, "proposed_failed": 0 },
+      "artifacts": [ { "id": "eu-dpp-2.0.0", "name": "DPP Registry – Semantic Data Artifacts", "publisher": "European Commission",
+                       "version": "2.0.0", "published": "2026-12-17" } ],
       "criteria": [ { "id": "DPP-ID-016", "title": "...", "status": "active", "result": "warning" } ] }
   ]
 }
 ```
 
 `status` is `checked` or `error` (with `error`, e.g. when dpplint cannot be
-reached).
+reached). `artifacts` are the artifact sets that dpplint checked the passport
+against (`checkedAgainst.passport.artifacts` of dpplint), empty for a passport
+that names none; a criterion that was checked against one names it under
+`artifacts`. The detail page of the entry shows them for each passport.
 
 A criterion with `check.history` (DPP-ID-002) is rated by dpp-validator from
 the stored runs (`--history`), and its entry carries the rating instead of
@@ -294,6 +299,52 @@ if it passed in every run; with fewer runs than `fail_after_consecutive_runs`
 the criterion is `skipped` (`not_evaluated`). The summary of the passport is
 then counted again, as dpplint counts. The result page shows such a
 criterion with its message also while it is proposed.
+
+## Publications result
+
+`publications` checks whether the publishers still serve what the checks are
+checked against (`CHECKED_AGAINST.json` of the dpp-criteria checkout): the
+archive of the newest artifact set of each publication that names one, and
+every guidance document with a SHA-256. It requests each address once,
+compares the SHA-256 with the one in dpp-criteria and discards the bytes;
+nothing of them is written. If an archive differs, the release versions are
+read from the `manifest.json` files in it. The daily workflow runs it once and
+keeps `publications.json` next to the results:
+
+```json
+{
+  "checked_at": "2027-01-03T04:25:00Z",
+  "dpp_criteria": { "commit": "<commit>" },
+  "publications": [
+    { "kind": "artifacts", "id": "eu-dpp-2.0.0", "name": "DPP Registry – Semantic Data Artifacts", "version": "2.0.0",
+      "url": "https://...", "expected_sha256": "...", "status": "changed", "sha256": "...",
+      "releases": ["2.0.0", "2.1.0"], "newer_version": "2.1.0" },
+    { "kind": "guidance", "id": "eu-batteries-data-points", "version": "5", "status": "unchanged", "...": "..." }
+  ],
+  "newer_releases": [
+    { "kind": "artifacts", "id": "eu-dpp-2.0.0", "checked_version": "2.0.0", "newer_version": "2.1.0",
+      "text": "a newer release (2.1.0) was published", "page": "https://...", "found": "2027-01-03" }
+  ]
+}
+```
+
+- `status`: `unchanged`, `changed`, or `unavailable` with a `reason` (no
+  response, a response cut off, a status other than 200, 200 without content,
+  or content that is no readable ZIP archive or no PDF).
+- `newer_releases`: one entry per publication that changed. `text` is "a newer
+  release (…) was published" when the archive holds a higher release version,
+  "the published archive changed" when it holds none, and "a newer version may
+  have been published" for a guidance document, whose version is not read
+  from it. `found` is the day it was first found; it stays while the same
+  bytes are served. A finding also stays while the address does not answer.
+- Findings and addresses that do not answer are printed as warnings in the
+  log of the run; the run stays green.
+- Within one UTC day and one dpp-criteria commit, a second run keeps the
+  previous result (`reused_at`) and requests nothing.
+
+The overview and the detail pages show a finding at the line of its
+publication in "Checked against", with the day it was found and a link to
+the page of the publisher.
 
 ## available-services.json
 

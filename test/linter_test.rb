@@ -34,6 +34,22 @@ class LinterTest < ValidatorTestCase
     assert_equal "no_evidence", p["criteria"].last["reason_code"]
   end
 
+  test "keeps the artifact sets a passport and its criteria were checked against" do
+    answer = dpplint_answer.merge(
+      "checkedAgainst" => { "criteria" => { "commit" => "a" * 40 }, "passport" => { "artifacts" => [
+        { "id" => "eu-dpp-2.0.0", "name" => "DPP Registry – Semantic Data Artifacts", "publisher" => "European Commission",
+          "version" => "2.0.0", "published" => "2026-12-17", "description_url" => "https://example.org/x" }
+      ] } },
+      "criteria" => [{ "id" => "DPP-BAT-002", "title" => "Battery", "status" => "proposed", "result" => "passed", "artifacts" => ["eu-dpp-2.0.0"] }]
+    )
+    dpplint = server { |_req| json(200, answer) }
+    p = DppValidator::Linter.new(base_url: dpplint.url, config: config(read_timeout: 5), now: NOW)
+                            .run(entry([{ "product_id" => PASSPORT, "label" => "battery passport" }]))["passports"].first
+    assert_equal [{ "id" => "eu-dpp-2.0.0", "name" => "DPP Registry – Semantic Data Artifacts", "publisher" => "European Commission",
+                    "version" => "2.0.0", "published" => "2026-12-17" }], p["artifacts"]
+    assert_equal ["eu-dpp-2.0.0"], p["criteria"].first["artifacts"]
+  end
+
   test "an error of dpplint is reported per passport" do
     dpplint = server { |req| req.path.include?("broken") ? [502, {}, "bad gateway"] : json(200, "not json at all") }
     linter = DppValidator::Linter.new(base_url: dpplint.url, config: config(read_timeout: 5), now: NOW)

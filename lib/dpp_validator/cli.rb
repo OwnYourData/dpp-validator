@@ -6,6 +6,7 @@ module DppValidator
   # dpp-validator cycle --cadence daily|weekly [--criteria DIR] [--output DIR] [--dpplint URL] [--test-instances DIR] [--history DIR]
   # dpp-validator services [--criteria DIR] [--cadence daily|weekly | --test-instances]
   # dpp-validator site --results DIR --output DIR [--criteria DIR] [--this-service ID] [--site-url URL]
+  # dpp-validator publications [--criteria DIR] [--output FILE] [--previous FILE]
   # dpp-validator version
   class Cli
     USAGE = <<~TEXT.freeze
@@ -14,12 +15,14 @@ module DppValidator
         dpp-validator cycle --cadence daily|weekly [--criteria DIR] [--output DIR] [--dpplint URL] [--test-instances DIR] [--history DIR]
         dpp-validator services [--criteria DIR] [--cadence daily|weekly | --test-instances]
         dpp-validator site --results DIR --output DIR [--criteria DIR] [--this-service ID] [--site-url URL]
+        dpp-validator publications [--criteria DIR] [--output FILE] [--previous FILE]
         dpp-validator version
 
       --criteria      dpp-criteria checkout (default: $DPP_CRITERIA_DIR or /opt/dpp-criteria)
       --output        run: JSON result file (default: results/<service id>.json; "-" for stdout)
                       cycle: directory for <id>.json and linter/<id>.json (default: out)
                       site: directory for the result pages and available-services.json
+                      publications: JSON result file (default: out/publications.json)
       --results       site: directory with the JSON results (<id>.json, linter/<id>.json)
       --read-only     run: send only GET, HEAD and OPTIONS; criteria with other
                       methods are skipped (reason_code not_sent). Entries from
@@ -43,9 +46,13 @@ module DppValidator
                       result (skipped) stays.
       --this-service  site: id of the entry marked "this_service" in available-services.json
       --site-url      site: base URL of the published pages (default: #{Site::DEFAULT_SITE_URL})
+      --previous      publications: result of the previous run (kept if it is of the
+                      same day and dpp-criteria commit; findings keep their day)
     TEXT
 
-    def initialize(argv, out: $stdout, err: $stderr, config: Config.new, linter_config: Config.new(read_timeout: 120))
+    def initialize(argv, out: $stdout, err: $stderr, config: Config.new, linter_config: Config.new(read_timeout: 120),
+                   publications_config: Config.new(read_timeout: 60))
+      @publications_config = publications_config
       @argv = argv.dup
       @out = out
       @err = err
@@ -63,6 +70,7 @@ module DppValidator
       when "cycle" then cycle(options)
       when "services" then services(options)
       when "site" then site(options)
+      when "publications" then publications(options)
       when "version" then version(options)
       else
         @err.puts USAGE
@@ -90,6 +98,7 @@ module DppValidator
         o.on("--history DIR") { |v| options[:history] = v }
         o.on("--this-service ID") { |v| options[:this_service] = v }
         o.on("--site-url URL") { |v| options[:site_url] = v }
+        o.on("--previous FILE") { |v| options[:previous] = v }
       end.parse!(@argv)
       options
     end
@@ -156,6 +165,29 @@ module DppValidator
                        site_url: options[:site_url] || Site::DEFAULT_SITE_URL, this_service: options[:this_service],
                        checked_against: repository&.checked_against).build
       @out.puts "#{count} service(s) written to #{File.join(options[:output], 'index.html')} and available-services.json"
+      0
+    end
+
+    # Whether the publishers still serve what the checks are checked against
+    # (Publications). Findings and addresses that do not answer are printed
+    # as warnings; the exit status is 0 either way.
+    def publications(options)
+      checked = CriteriaRepository.new(options[:criteria]).checked_against
+      raise DppValidator::Error, "no CHECKED_AGAINST.json in #{options[:criteria]}" unless checked
+
+      previous = begin
+        JSON.parse(File.read(options[:previous])) if options[:previous] && File.file?(options[:previous])
+      rescue JSON::ParserError
+        nil
+      end
+      result = Publications.new(checked_against: checked, client: Transport::Client.new(@publications_config), previous: previous).run
+      output = options[:output] || File.join("out", "publications.json")
+      FileUtils.mkdir_p(File.dirname(output))
+      File.write(output, "#{JSON.pretty_generate(result)}\n")
+      Array(result["publications"]).each { |p| @out.puts "#{p['name']} #{p['version']}: #{p['status']}#{" (#{p['reason']})" if p['reason']}" }
+      @out.puts "kept the result of #{result['checked_at']} (same day and dpp-criteria commit)" if result["reused_at"]
+      Publications.warnings(result).each { |line| @out.puts line }
+      @out.puts "JSON result: #{output}"
       0
     end
 
