@@ -1,0 +1,34 @@
+{
+  "checked_at": "2027-01-02T00:04:41Z",
+  "dpp_criteria": {
+    "commit": "9008bbe69d99a465eb32076c6a490ef1eea624a4"
+  },
+  "publications": [
+    {
+      "kind": "artifacts",
+      "id": "eu-dpp-2.0.0",
+      "name": "DPP Registry – Semantic Data Artifacts",
+      "publisher": "European Commission",
+      "version": "2.0.0",
+      "page": "https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en",
+      "url": "https://single-market-economy.ec.europa.eu/document/download/5fad8a3a-9c18-486d-be02-01eb540e91e8_en?filename=DPP%20Registry%20%E2%80%93%20Semantic%20Data%20Artifacts.zip",
+      "expected_sha256": "b909056e9f54c06929662963573666a456eccca0421be63a367cc7ce24dd7648",
+      "status": "unchanged",
+      "sha256": "b909056e9f54c06929662963573666a456eccca0421be63a367cc7ce24dd7648"
+    },
+    {
+      "kind": "guidance",
+      "id": "eu-batteries-data-points",
+      "name": "Battery passport data points",
+      "version": "5",
+      "page": "https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en",
+      "url": "https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en",
+      "expected_sha256": "f636cb58b1474a11efe7687258acd77d4dbf06ceb47c1bba902b69e3e767d0df",
+      "status": "unchanged",
+      "sha256": "f636cb58b1474a11efe7687258acd77d4dbf06ceb47c1bba902b69e3e767d0df"
+    }
+  ],
+  "newer_releases": [
+
+  ]
+}
